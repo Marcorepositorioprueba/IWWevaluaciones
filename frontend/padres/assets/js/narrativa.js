@@ -154,14 +154,17 @@ function reglaObservaciones(ev) {
 
 /**
  * Tareas: frase corta.
+ * Cambio 2026-11-18: la captura docente ahora es porcentual (0-100%), no de
+ * 0-15 tareas. Se re-escalan los umbrales preservando el mismo escalón de
+ * significado que tenían sobre 15: 12/15→80%, 8/15→50%, 4/15→25%.
  */
 function reglaTareas(ev) {
   const t = parseInt(ev.tareas, 10);
   if (isNaN(t)) return '';
-  if (t >= 12) return `Entregó ${t} de 15 tareas — muy buena entrega.`;
-  if (t >= 8) return `Entregó ${t} de 15 tareas.`;
-  if (t >= 4) return `Entregó ${t} tareas; podemos mejorar este indicador.`;
-  return `Solo ${t} tareas entregadas; es importante fortalecer este hábito.`;
+  if (t >= 80) return `Entregó el ${t}% de las tareas — muy buena entrega.`;
+  if (t >= 50) return `Entregó el ${t}% de las tareas.`;
+  if (t >= 25) return `Entregó el ${t}% de las tareas; podemos mejorar este indicador.`;
+  return `Entregó solo el ${t}% de las tareas; es importante fortalecer este hábito.`;
 }
 
 /**
