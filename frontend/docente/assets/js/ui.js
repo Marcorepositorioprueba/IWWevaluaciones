@@ -669,13 +669,13 @@ function renderModalNumerico(alumnoId, alumno, ev, esEdicion, vozBtn) {
 }
 
 /**
- * Bloque "Otros formativos" — 3 sub-bloques: Lenguajes, Ed. Física, Computación.
+ * Bloque "Otros formativos" — 3 sub-bloques: Idioma, Ed. Física, Computación.
  * Cada uno: input 0-10 + textarea de observación (ambos opcionales).
  * Es INDEPENDIENTE del Índice: no se suma ni afecta el cálculo.
  */
 function renderBloqueFormativos(alumnoId, ev) {
   const campos = [
-    { key: 'lenCalif', obsKey: 'lenObs', titulo: 'Lenguajes', icono: '📚' },
+    { key: 'lenCalif', obsKey: 'lenObs', titulo: 'Idioma', icono: '📚' },
     { key: 'edFisCalif', obsKey: 'edFisObs', titulo: 'Educación Física', icono: '🏃' },
     { key: 'compCalif', obsKey: 'compObs', titulo: 'Computación', icono: '💻' }
   ];
