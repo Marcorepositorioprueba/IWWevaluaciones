@@ -1,7 +1,7 @@
 // ui.js — Render y eventos del portal de padres.
 
 import { authPadre, getHistorial, guardarSesion, leerSesion, borrarSesion } from './api.js';
-import { generarNarrativa, etiquetaSemaforo, claseSemaforo } from './narrativa.js';
+import { generarNarrativa, etiquetaSemaforo, claseSemaforo } from './narrativa.js?v=9';
 
 let sesion = null;
 
@@ -556,7 +556,7 @@ ${escapeHtml(narrativa)}
  */
 function renderBloqueFormativosPadres(ev) {
   const campos = [
-    { calif: ev.lenCalif, obs: ev.lenObs, titulo: 'Lenguajes', icono: '📚' },
+    { calif: ev.lenCalif, obs: ev.lenObs, titulo: 'Idioma', icono: '📚' },
     { calif: ev.edFisCalif, obs: ev.edFisObs, titulo: 'Educación Física', icono: '🏃' },
     { calif: ev.compCalif, obs: ev.compObs, titulo: 'Computación', icono: '💻' }
   ];

@@ -326,7 +326,7 @@ function generarNarrativaNumerica(ev) {
  */
 function generarParrafoFormativos(ev) {
   const campos = [
-    { calif: ev.lenCalif, obs: ev.lenObs, nombre: 'Lenguajes' },
+    { calif: ev.lenCalif, obs: ev.lenObs, nombre: 'Idioma' },
     { calif: ev.edFisCalif, obs: ev.edFisObs, nombre: 'Educación Física' },
     { calif: ev.compCalif, obs: ev.compObs, nombre: 'Computación' }
   ];
