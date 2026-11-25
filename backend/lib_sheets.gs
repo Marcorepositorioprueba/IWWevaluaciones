@@ -980,10 +980,14 @@ function leerAlumnosGrupo_(grado, grupo, cicloEscolar, mes) {
   const nombresMaestros = {};
   (cfg['Maestro'] || []).forEach(m => { nombresMaestros[m.valorId] = m.descripcion; });
 
+  // P34 fix: misma normalización de vacíos que usó leerCoberturaPorGrupo_() para
+  // construir la tabla de grupos. Sin esto, un grupo cuyo Grupo está vacío en la
+  // hoja aparece como 'Unico' en la tabla del admin, pero el drill-down con
+  // comparación exacta contra 'Unico' no encuentra ninguna fila ("No hay alumnos").
   const alumnosGrupo = leerFilas('ALUMNOS').filas
     .filter(a => String(a.NombreCompleto || '').trim() !== 'Por definir')
-    .filter(a => String(a.Grado || '').trim() === grado)
-    .filter(a => String(a.Grupo || '').trim() === grupo);
+    .filter(a => (String(a.Grado || '').trim() || '_SIN_GRADO') === grado)
+    .filter(a => (String(a.Grupo || '').trim() || 'Unico') === grupo);
 
   const maestroId = (alumnosGrupo[0] && alumnosGrupo[0].MaestroID) ? String(alumnosGrupo[0].MaestroID).trim() : '';
   const maestroNombre = nombresMaestros[maestroId] || maestroId || 'Sin asignar';
