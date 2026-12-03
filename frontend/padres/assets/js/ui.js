@@ -101,6 +101,12 @@ async function cargarHistorial() {
     document.getElementById('alumnoMetaHeader').textContent = `${resp.alumno.grado} · ${resp.alumno.alumnoId}`;
     document.getElementById('maestroLabel').textContent = resp.alumno.maestroNombre || '';
 
+    // P39 (2026-12-03): avatar con iniciales del alumno (solo visual; sustituye a la imagen genérica).
+    const avatarEl = document.getElementById('alumnoAvatar');
+    if (avatarEl) {
+      avatarEl.innerHTML = `<div class="wundt-avatar">${escapeHtml(inicialesAlumno(resp.alumno.nombre || sesion.nombreAlumno))}</div>`;
+    }
+
     if (!resp.historial || resp.historial.length === 0) {
       cont.innerHTML = `
         <div class="bg-white p-12 rounded-2xl shadow-sm text-center">
@@ -123,6 +129,22 @@ async function cargarHistorial() {
       </div>
     `;
   }
+}
+
+/**
+ * P39 (2026-12-03): iniciales para el avatar (puro presentación, no modifica datos).
+ * El nombre puede venir en varios formatos (varía por grupo en la hoja):
+ *   - "SOTO JIMENEZ EDUARDO"  (apellidos + nombre, separados por espacio)
+ *   - "CRUZ/MEZA*MELANY"      (separadores / y * — vistos en datos reales)
+ * Devuelve la inicial del primer nombre + la inicial del primer apellido.
+ * Ej.: "SOTO JIMENEZ EDUARDO" -> "ES"; "CRUZ/MEZA*MELANY" -> "MC".
+ */
+function inicialesAlumno(nombre) {
+  const p = String(nombre || '').trim().split(/[\s/*]+/).filter(Boolean);
+  if (p.length === 0) return '?';
+  if (p.length === 1) return p[0][0];
+  if (p.length === 2) return p[1][0] + p[0][0]; // "NOMBRE APELLIDO" (un solo apellido)
+  return p[2][0] + p[0][0];
 }
 
 function renderCard(ev, alumno) {
